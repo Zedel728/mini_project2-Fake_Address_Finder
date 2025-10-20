@@ -74,18 +74,24 @@ def search_address
   db = SQLite3::Database.open("addresses.db")
   all = db.execute("SELECT * FROM addresses")
 
+  # Asks user what to search by (city, state, street name, etc.)
+  # Uses until loop to print options
+  # stores user input in value named 'choice'; converted to integer
   puts "What type of search do you want to do?"
-  
   i = 1
-  until i > 5
+  max = $address_array.length
+  until i > max
     puts "Press #{i} for #{$address_array[i - 1]}"
     i = i + 1
   end 
   choice = gets.chomp.to_i
 
+  # Ask user to 'search' in database
   puts "Enter the #{$address_array[choice - 1]}: "
   search = gets.chomp
 
+  # Outputs address if 'search' is equivalent to info in database of 'choice' (city, state, street name, etc.)
+  # Uses a count system to check if there are no matching search results
   $counter = 0
   $no_match = 0
   all.each do |row|
@@ -94,5 +100,6 @@ def search_address
     $counter = $counter + 1
   end
   puts "No matches found" if $counter == $no_match
+
   db.close
 end

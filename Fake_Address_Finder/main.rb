@@ -10,6 +10,8 @@ puts "These are the current addresses in the database:"
 # Lists all addresses from database by calling from list_addresses.rb
 list_all_addresses
 
+# Lists choices of what you can do
+# Store choice in 'user_choice'
 def choice
   puts "
   What would you like to do?
@@ -19,8 +21,10 @@ def choice
   Press 4 to exit"
   $user_choice = gets.chomp.to_i
 end
-
 choice
+
+# Executes methods from 'list_addresses.rb'
+# Returns 'invalid option' if user input is not one of the numbers listed
 until $user_choice == 4
   list_all_addresses if $user_choice == 1
   edit_address if $user_choice == 2
