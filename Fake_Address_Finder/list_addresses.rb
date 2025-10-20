@@ -1,6 +1,6 @@
 # Must install sqlite3 gem to work
 require 'sqlite3'
-
+$address_array = ["street_number", "street_name", "city", "state", "postal_code"]
 
 
 def list_all_addresses
@@ -21,7 +21,7 @@ def edit_address
   # Open database to interact
   db = SQLite3::Database.open("addresses.db")
   all = db.execute("SELECT * FROM addresses")
-  address_array = ["street_number", "street_name", "city", "state", "postal_code"]
+  
 
   # ask which address they want to edit
   puts "Which address do you want to edit?
@@ -34,7 +34,6 @@ def edit_address
 
   # gets user input and outputs chosen address
   chosen_address = gets.chomp.to_i
-  chosen_address = chosen_address
   edit = db.get_first_row("SELECT * FROM addresses WHERE id = ?", chosen_address)
   p edit
 
@@ -58,11 +57,11 @@ def edit_address
   edit_what = edit_what - 1
 
   # asks what new value should be
-  puts "What should the #{address_array[edit_what]} be?"
+  puts "What should the #{$address_array[edit_what]} be?"
   new_value = gets.chomp
 
   # updates sqlite database for chosen value; selects address and prints address with the new value
-  db.execute("UPDATE addresses SET #{address_array[edit_what]} = #{new_value} WHERE id = ?", chosen_address)
+  db.execute("UPDATE addresses SET #{$address_array[edit_what]} = #{new_value} WHERE id = ?", chosen_address)
   edit = db.get_first_row("SELECT * FROM addresses WHERE id = ?", chosen_address)
   p edit
   db.close
@@ -71,6 +70,29 @@ end
 
 
 def search_address
-  # should search database to see if it has same or similar values as user input
-  puts "Placeholder"
+  # Open database to interact
+  db = SQLite3::Database.open("addresses.db")
+  all = db.execute("SELECT * FROM addresses")
+
+  puts "What type of search do you want to do?"
+  
+  i = 1
+  until i > 5
+    puts "Press #{i} for #{$address_array[i - 1]}"
+    i = i + 1
+  end 
+  choice = gets.chomp.to_i
+
+  puts "Enter the #{$address_array[choice - 1]}: "
+  search = gets.chomp
+
+  $counter = 0
+  $no_match = 0
+  all.each do |row|
+    puts "#{row[1]} #{row[2]}, #{row[3]}, #{row[4]}, #{row[5]}" if row[choice] == search
+    $no_match = $no_match + 1 if row[choice] != search
+    $counter = $counter + 1
+  end
+  puts "No matches found" if $counter == $no_match
+  db.close
 end

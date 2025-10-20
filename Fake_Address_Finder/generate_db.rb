@@ -19,10 +19,11 @@ SQL
 
 #Create (fake) street data
 street_data = [
-  ["2343", "Wilson Fruit Dr", "Los Angeles", "CA", "92545"],
-  ["5432", "Flocking Birds St", "Wacky City", "TX", "75849"],
-  ["9876", "ABCDEFG Way", "Little Town", "NE", "25464"],
-  ["1234", "Small Tiny Road", "Chicago", "NY", "56886"],
+  ["7509", "Virginia Avenue", "Los Angeles", "CA", "90063"],
+  ["59414", "Schmitt Parkway", "East Rosetta", "FL", "23072"],
+  ["8983", "Brook Lane", "Los Angeles", "CA", "90063"],
+  ["32135", "Leopold Locks", "North Bernadine", "DE", "95233"],
+  ["9981", "Route 64", "San Diego", "CA", "92840"]
 ]
 
 # Insert street data to database
